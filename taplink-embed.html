@@ -1,0 +1,192 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap');
+
+.km-wrap {
+    font-family: 'Montserrat', sans-serif;
+    color: #f2efe9;
+    text-align: center;
+    padding: 0;
+    position: relative;
+}
+
+/* Фоновый иероглиф */
+.km-wrap::before {
+    content: '侍';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 300px;
+    color: rgba(166, 30, 77, 0.03);
+    pointer-events: none;
+    z-index: 0;
+    line-height: 1;
+}
+
+.km-wrap * { position: relative; z-index: 1; }
+
+/* Имя */
+.km-name {
+    font-weight: 900;
+    font-size: 34px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin: 16px 0 6px;
+}
+
+/* Тег */
+.km-tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #c84b6e;
+    margin-bottom: 4px;
+}
+
+/* Подпись */
+.km-sub {
+    font-size: 11px;
+    color: rgba(242, 239, 233, 0.4);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+/* Бегущая строка жанров */
+.km-marquee {
+    overflow: hidden;
+    padding: 12px 0;
+    border-top: 1px solid rgba(242, 239, 233, 0.1);
+    border-bottom: 1px solid rgba(242, 239, 233, 0.1);
+    margin-bottom: 24px;
+}
+
+.km-marquee-inner {
+    display: flex;
+    gap: 28px;
+    animation: kmScroll 14s linear infinite;
+    width: max-content;
+}
+
+.km-marquee-inner span {
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(242, 239, 233, 0.1);
+    white-space: nowrap;
+}
+
+.km-marquee-inner .km-dot {
+    color: #a61e4d;
+    opacity: 0.4;
+}
+
+@keyframes kmScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* Био */
+.km-bio {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(242, 239, 233, 0.5);
+    max-width: 360px;
+    margin: 0 auto 8px;
+    padding: 0 12px;
+}
+
+.km-bio strong {
+    color: #c84b6e;
+    font-weight: 500;
+}
+
+/* Секция лейбл */
+.km-section-label {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #a61e4d;
+    padding: 20px 0 8px;
+}
+
+/* Фестивали */
+.km-festivals {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: rgba(242, 239, 233, 0.3);
+    line-height: 2;
+    margin-bottom: 8px;
+}
+
+/* Клан */
+.km-clan {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(242, 239, 233, 0.4);
+    padding: 12px 28px;
+    border: 1px solid rgba(242, 239, 233, 0.1);
+    border-radius: 100px;
+    margin-top: 20px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.km-clan:hover {
+    border-color: #a61e4d;
+    color: #c84b6e;
+}
+
+/* Футер */
+.km-foot {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(242, 239, 233, 0.08);
+    margin-top: 32px;
+    padding-bottom: 8px;
+}
+</style>
+
+<div class="km-wrap">
+
+    <div class="km-tag">武士道 — Clan Oko Resident</div>
+    <div class="km-name">KAMAKAI</div>
+    <div class="km-sub">Мультижанровый DJ</div>
+
+    <div class="km-marquee">
+        <div class="km-marquee-inner">
+            <span>Drum & Bass</span><span class="km-dot">刀</span>
+            <span>Techno</span><span class="km-dot">刀</span>
+            <span>Hard Techno</span><span class="km-dot">刀</span>
+            <span>Breaks</span><span class="km-dot">刀</span>
+            <span>Experimental</span><span class="km-dot">刀</span>
+            <span>Drum & Bass</span><span class="km-dot">刀</span>
+            <span>Techno</span><span class="km-dot">刀</span>
+            <span>Hard Techno</span><span class="km-dot">刀</span>
+            <span>Breaks</span><span class="km-dot">刀</span>
+            <span>Experimental</span><span class="km-dot">刀</span>
+        </div>
+    </div>
+
+    <div class="km-bio">
+        Путь воина через звук. DJ с <strong>2023</strong>. Резидент <strong>Clan Oko</strong>.<br>
+        Drum'n'bass — свет. Техно — тьма. Баланс — путь.
+    </div>
+
+    <div class="km-section-label">祭り — Festivals</div>
+    <div class="km-festivals">
+        Solar Systo · Архстояние · Бессонница · Paradox · Сказка
+    </div>
+
+    <div class="km-foot">© 2026 KAMAKAI — 武士道</div>
+
+</div>

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAMAKAI — Press Kit</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0b0c11;
+            --card: #111218;
+            --accent: #70543e;
+            --accent-l: #a8896e;
+            --accent-glow: rgba(112, 84, 62, 0.12);
+            --cream: #d4c4b0;
+            --white: #f2efe9;
+            --dim: rgba(242, 239, 233, 0.45);
+            --faint: rgba(242, 239, 233, 0.08);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        ::selection { background: var(--accent); color: var(--bg); }
+        a { color: inherit; text-decoration: none; }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0 clamp(20px, 4vw, 48px);
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(11, 12, 17, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--faint);
+        }
+
+        .h-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 15px;
+            letter-spacing: 6px;
+        }
+
+        .h-nav { display: flex; gap: 24px; }
+        .h-nav a {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--dim);
+            transition: color 0.3s;
+        }
+        .h-nav a:hover { color: var(--white); }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding-top: 60px;
+            padding-bottom: 48px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('photos/samurai-hero.png') top center/cover no-repeat;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--bg) 35%, rgba(11,12,17,0.5) 70%, rgba(11,12,17,0.3) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: clamp(40px, 6vw, 80px);
+            max-width: 650px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-l);
+            background: var(--accent-glow);
+            padding: 6px 16px;
+            border-radius: 100px;
+            border: 1px solid rgba(112, 84, 62, 0.25);
+            margin-bottom: 24px;
+        }
+
+        .hero-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: clamp(60px, 10vw, 130px);
+            line-height: 0.9;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .hero-jp {
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--accent-l);
+            letter-spacing: 8px;
+            margin-bottom: 24px;
+            opacity: 0.6;
+        }
+
+        .hero-desc {
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--dim);
+            max-width: 440px;
+        }
+
+        .hero-desc strong { color: var(--cream); font-weight: 500; }
+
+        .hero-meta {
+            display: flex;
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+
+        .hero-meta-label {
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .hero-meta-val {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            margin-top: 36px;
+            padding: 14px 40px;
+            background: var(--accent);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 100px;
+            transition: all 0.3s;
+        }
+
+        .hero-cta:hover { background: var(--accent-l); transform: translateY(-2px); }
+
+        /* --- SECTION --- */
+        .section {
+            padding: clamp(60px, 8vw, 100px) clamp(20px, 4vw, 48px);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-split {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .section-side {
+            position: sticky;
+            top: 90px;
+        }
+
+        .s-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-l);
+        }
+
+        .s-jp {
+            font-size: 12px;
+            color: var(--accent);
+            opacity: 0.4;
+            margin-top: 6px;
+            letter-spacing: 4px;
+        }
+
+        .s-bar {
+            width: 32px;
+            height: 2px;
+            background: var(--accent);
+            margin-top: 14px;
+        }
+
+        /* --- BIO --- */
+        .bio-quote {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(20px, 2.5vw, 28px);
+            font-weight: 300;
+            line-height: 1.5;
+            margin-bottom: 24px;
+            padding-left: 20px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .bio-quote em { font-style: normal; color: var(--accent-l); font-weight: 500; }
+
+        .bio-text {
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.9;
+            color: var(--dim);
+            columns: 2;
+            column-gap: 32px;
+        }
+
+        .bio-text strong { color: var(--white); font-weight: 500; }
+
+        /* --- PILLS --- */
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .pill {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 12px 24px;
+            background: var(--faint);
+            border-radius: 100px;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .pill:hover { background: var(--accent-glow); color: var(--cream); }
+
+        /* --- FESTIVALS --- */
+        .fest-row { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+
+        .fest-item {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--dim);
+            transition: color 0.3s;
+        }
+
+        .fest-item:hover { color: var(--white); }
+        .fest-sep { color: var(--accent); opacity: 0.3; }
+
+        /* --- EVENTS --- */
+        .ev-item {
+            display: grid;
+            grid-template-columns: 90px 1fr auto;
+            gap: 20px;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--faint);
+            transition: all 0.3s;
+        }
+
+        .ev-item:first-child { border-top: 1px solid var(--faint); }
+        .ev-item:hover { padding-left: 8px; }
+        .ev-item:hover .ev-name { color: var(--cream); }
+
+        .ev-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-l);
+        }
+
+        .ev-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .ev-venue { font-size: 12px; color: var(--dim); text-align: right; }
+
+        /* --- GALLERY GRID --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            aspect-ratio: 3/2;
+            object-fit: cover;
+            filter: contrast(1.05);
+            transition: all 0.4s;
+            display: block;
+        }
+
+        .gallery-item:hover img { filter: contrast(1.1) brightness(1.1); transform: scale(1.03); }
+
+        .gallery-item .dl-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            text-decoration: none;
+        }
+
+        .gallery-item:hover .dl-btn { opacity: 1; }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            cursor: pointer;
+        }
+
+        .lightbox.active { display: flex; }
+
+        .lightbox img {
+            max-width: 85vw;
+            max-height: 78vh;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .lb-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10001;
+        }
+        .lb-nav:hover { background: var(--accent); border-color: var(--accent); }
+        .lb-prev { left: 20px; }
+        .lb-next { right: 20px; }
+
+        .lb-counter {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.5);
+            z-index: 10001;
+        }
+
+        .lightbox-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .lightbox-btn {
+            background: var(--accent);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 12px 28px;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .lightbox-btn:hover { background: var(--accent-l); }
+
+        .lightbox-close {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+        /* --- RESIDENCY --- */
+        .res-block {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            padding: 40px;
+            background: var(--faint);
+            border-radius: 12px;
+            border: 1px solid rgba(112, 84, 62, 0.1);
+            transition: border-color 0.4s;
+        }
+
+        .res-block:hover { border-color: var(--accent); }
+
+        .res-logo { width: 80px; flex-shrink: 0; }
+        .res-logo img { width: 100%; filter: invert(1); opacity: 0.6; }
+
+        .res-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 24px;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+        }
+
+        .res-desc { font-size: 13px; font-weight: 300; line-height: 1.7; color: var(--dim); }
+
+        .res-link {
+            display: inline-block;
+            margin-top: 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-l);
+            transition: color 0.3s;
+        }
+
+        .res-link:hover { color: var(--cream); }
+
+        /* --- CONTACT --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3px;
+        }
+
+        .contact-card {
+            background: var(--faint);
+            padding: 28px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover { background: var(--accent-glow); }
+
+        .cc-label {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-l);
+        }
+
+        .cc-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--faint);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        footer span {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.15);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .h-nav { display: none; }
+            .hero-content { padding: 32px 20px; }
+            .hero-meta { flex-wrap: wrap; gap: 20px; }
+            .section-split { grid-template-columns: 1fr; gap: 24px; }
+            .section-side { position: static; }
+            .bio-text { columns: 1; }
+            .ev-item { grid-template-columns: 70px 1fr; }
+            .ev-venue { display: none; }
+            .gallery { grid-template-columns: 1fr 1fr; }
+            .res-block { flex-direction: column; text-align: center; gap: 20px; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="h-logo">KAMAKAI</div>
+        <nav class="h-nav">
+            <a href="#bio">Bio</a>
+            <a href="#sound">Sound</a>
+            <a href="#events">Events</a>
+            <a href="#photos">Photos</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">武士道 · Clan Oko Resident</div>
+            <h1 class="hero-name">KAMAKAI</h1>
+            <div class="hero-jp">侍 · 音楽 · 力</div>
+            <p class="hero-desc">
+                Мультижанровый DJ, на сцене с <strong>2023</strong> года.<br>Резидент промо-группы <strong>Clan Oko</strong>.
+            </p>
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Since</span>
+                    <span class="hero-meta-val">2023</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Resident</span>
+                    <span class="hero-meta-val">Clan Oko</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BIO -->
+    <div class="section" id="bio">
+        <div class="section-split">
+            <div class="section-side">
+                <div class="s-label">Biography</div>
+                <div class="s-jp">伝記</div>
+                <div class="s-bar"></div>
+            </div>
+            <div>
+                <div class="bio-quote">
+                    Drum'n'bass — <em>свет</em>. Техно — <em>тьма</em>. Баланс — путь.
+                </div>
+                <div class="bio-text">
+                    Диджей, начинавший с живых выступлений и перешедший в электронную музыку в <strong>2023</strong> году. Резидент промо-группы <strong>Clan Oko</strong> с февраля 2026 — пространства, где искусство и дизайн сплетаются с ритмами музыки. Постоянные b2b-сеты с <strong>DJ Wol</strong>, выступления на крупных фестивалях, эфиры <strong>VTRNK RadioShow</strong>. Каждый сет — дисциплина воина за пультом.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOUND -->
+    <div class="section" id="sound">
+        <div class="section-split">
+            <div class="section-side">
+                <div class="s-label">Sound</div>
+                <div class="s-jp">音楽</div>
+                <div class="s-bar"></div>
+            </div>
+            <div class="pills">
+                <div class="pill">Drum & Bass</div>
+                <div class="pill">Techno</div>
+                <div class="pill">Hard Techno</div>
+                <div class="pill">Breaks</div>
+                <div class="pill">Experimental</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FESTIVALS -->
+    <div class="section">
+        <div class="section-split">
+            <div class="section-side">
+                <div class="s-label">Festivals</div>
+                <div class="s-jp">祭り</div>
+                <div class="s-bar"></div>
+            </div>
+            <div class="fest-row">
+                <span class="fest-item">Solar Systo</span><span class="fest-sep">·</span>
+                <span class="fest-item">Архстояние</span><span class="fest-sep">·</span>
+                <span class="fest-item">Бессонница</span><span class="fest-sep">·</span>
+                <span class="fest-item">Paradox</span><span class="fest-sep">·</span>
+                <span class="fest-item">Сказка</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- EVENTS -->
+    <div class="section" id="events">
+        <div class="section-split">
+            <div class="section-side">
+                <div class="s-label">Events</div>
+                <div class="s-jp">行事</div>
+                <div class="s-bar"></div>
+            </div>
+            <div>
+                <div class="ev-item">
+                    <span class="ev-date">21.03.26</span>
+                    <span class="ev-name">BD Bash // DJ Addams</span>
+                    <span class="ev-venue">Bar Kray</span>
+                </div>
+                <div class="ev-item">
+                    <span class="ev-date">20.03.26</span>
+                    <span class="ev-name">Blackout // Tabula Rasa</span>
+                    <span class="ev-venue">Bar Kray</span>
+                </div>
+                <div class="ev-item">
+                    <span class="ev-date">14.02.26</span>
+                    <span class="ev-name">Saint Clan Oko's Day</span>
+                    <span class="ev-venue">Bar Kray</span>
+                </div>
+                <div class="ev-item">
+                    <span class="ev-date">03.02.26</span>
+                    <span class="ev-name">Decla Memorial Party</span>
+                    <span class="ev-venue">Punk Fiction</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHOTOS -->
+    <div class="section" id="photos">
+        <div class="section-split">
+            <div class="section-side">
+                <div class="s-label">Photos</div>
+                <div class="s-jp">写真</div>
+                <div class="s-bar"></div>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item" onclick="openLightbox(0)"><img src="photos/press1.jpg" alt="KAMAKAI b2b live"><a href="photos/press1.jpg" download class="dl-btn" onclick="event.stopPropagation()">Download</a></div>
+                <div class="gallery-item" onclick="openLightbox(1)"><img src="photos/press2.jpg" alt="KAMAKAI DJ set"><a href="photos/press2.jpg" download class="dl-btn" onclick="event.stopPropagation()">Download</a></div>
+                <div class="gallery-item" onclick="openLightbox(2)"><img src="photos/press3.jpg" alt="KAMAKAI Clan Oko live"><a href="photos/press3.jpg" download class="dl-btn" onclick="event.stopPropagation()">Download</a></div>
+                <div class="gallery-item" onclick="openLightbox(3)"><img src="photos/press4.webp" alt="KAMAKAI b2b party"><a href="photos/press4.webp" download class="dl-btn" onclick="event.stopPropagation()">Download</a></div>
+                <div class="gallery-item" onclick="openLightbox(4)"><img src="photos/press5.jpg" alt="KAMAKAI outdoor set"><a href="photos/press5.jpg" download class="dl-btn" onclick="event.stopPropagation()">Download</a></div>
+                <div class="gallery-item" onclick="openLightbox(5)"><img src="photos/press9.jpg" alt="KAMAKAI festival mask"><a href="photos/press9.jpg" download class="dl-btn" onclick="event.stopPropagation()">Download</a></div>
+                <div class="gallery-item" onclick="openLightbox(6)"><img src="photos/press12.jpg" alt="KAMAKAI Pioneer DJ"><a href="photos/press12.jpg" download class="dl-btn" onclick="event.stopPropagation()">Download</a></div>
+                <div class="gallery-item" onclick="openLightbox(7)"><img src="photos/press13.jpg" alt="KAMAKAI b2b lights"><a href="photos/press13.jpg" download class="dl-btn" onclick="event.stopPropagation()">Download</a></div>
+                <div class="gallery-item" onclick="openLightbox(8)"><img src="photos/press14.jpg" alt="KAMAKAI oni mask red"><a href="photos/press14.jpg" download class="dl-btn" onclick="event.stopPropagation()">Download</a></div>
+                <div class="gallery-item" onclick="openLightbox(9)"><img src="photos/press15.jpg" alt="KAMAKAI VTRNK RadioShow"><a href="photos/press15.jpg" download class="dl-btn" onclick="event.stopPropagation()">Download</a></div>
+                <div class="gallery-item" onclick="openLightbox(10)"><img src="photos/press16.jpg" alt="KAMAKAI Russian Burners"><a href="photos/press16.jpg" download class="dl-btn" onclick="event.stopPropagation()">Download</a></div>
+            </div>
+
+            <!-- LIGHTBOX -->
+            <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+                <div class="lb-counter"><span id="lbCurrent">1</span> / <span id="lbTotal">9</span></div>
+                <button class="lb-nav lb-prev" onclick="event.stopPropagation(); lbNav(-1)">&#8249;</button>
+                <button class="lb-nav lb-next" onclick="event.stopPropagation(); lbNav(1)">&#8250;</button>
+                <img id="lightbox-img" src="" alt="">
+                <div class="lightbox-actions">
+                    <a id="lightbox-dl" href="" download class="lightbox-btn">Download Hi-Res</a>
+                    <button class="lightbox-btn lightbox-close" onclick="closeLightbox(event)">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESIDENCY -->
+    <div class="section">
+        <div class="section-split">
+            <div class="section-side">
+                <div class="s-label">Residency</div>
+                <div class="s-jp">一族</div>
+                <div class="s-bar"></div>
+            </div>
+            <div class="res-block">
+                <div class="res-logo">
+                    <img src="photos/clanoko-logo.jpg" alt="Clan Oko">
+                </div>
+                <div>
+                    <div class="res-name">CLAN OKO</div>
+                    <div class="res-desc">Погружение в мир, где искусство и дизайн сплетаются с ритмами музыки. Каждое действие — не просто движение, а символ.</div>
+                    <a href="https://t.me/clanoko" target="_blank" class="res-link">@clanoko →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="section" id="contact">
+        <div class="section-split">
+            <div class="section-side">
+                <div class="s-label">Contact</div>
+                <div class="s-jp">連絡</div>
+                <div class="s-bar"></div>
+            </div>
+            <div class="contact-grid">
+                <a href="https://instagram.com/kamakai_dj" target="_blank" class="contact-card">
+                    <span class="cc-label">Instagram</span>
+                    <span class="cc-value">@kamakai_dj</span>
+                </a>
+                <a href="https://t.me/KamakaiDJ" target="_blank" class="contact-card">
+                    <span class="cc-label">Telegram</span>
+                    <span class="cc-value">@KamakaiDJ</span>
+                </a>
+                <a href="https://t.me/Sunmusician" target="_blank" class="contact-card">
+                    <span class="cc-label">Booking</span>
+                    <span class="cc-value">@Sunmusician</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <span>© 2026 KAMAKAI · 武士道 · CLAN OKO</span>
+    </footer>
+
+    <script>
+        // Lightbox with navigation
+        const lbPhotos = Array.from(document.querySelectorAll('.gallery-item img')).map(img => img.src);
+        let lbIdx = 0;
+
+        function openLightbox(idx) {
+            lbIdx = idx;
+            lbUpdate();
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function lbUpdate() {
+            document.getElementById('lightbox-img').src = lbPhotos[lbIdx];
+            document.getElementById('lightbox-dl').href = lbPhotos[lbIdx];
+            document.getElementById('lbCurrent').textContent = lbIdx + 1;
+            document.getElementById('lbTotal').textContent = lbPhotos.length;
+        }
+
+        function lbNav(dir) {
+            lbIdx = ((lbIdx + dir) % lbPhotos.length + lbPhotos.length) % lbPhotos.length;
+            lbUpdate();
+        }
+
+        function closeLightbox(e) {
+            if (e.target === document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')) {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.addEventListener('keydown', e => {
+            const lb = document.getElementById('lightbox');
+            if (!lb.classList.contains('active')) return;
+            if (e.key === 'Escape') { lb.classList.remove('active'); document.body.style.overflow = ''; }
+            if (e.key === 'ArrowLeft') lbNav(-1);
+            if (e.key === 'ArrowRight') lbNav(1);
+        });
+
+        // Swipe in lightbox
+        let lbTouch = 0;
+        const lbEl = document.getElementById('lightbox');
+        lbEl.addEventListener('touchstart', e => { lbTouch = e.touches[0].clientX; }, { passive: true });
+        lbEl.addEventListener('touchend', e => {
+            const diff = lbTouch - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) { e.stopPropagation(); lbNav(diff > 0 ? 1 : -1); }
+        });
+
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').forEach(s => {
+            s.style.opacity = '0';
+            s.style.transform = 'translateY(16px)';
+            s.style.transition = 'opacity 0.6s, transform 0.6s';
+            obs.observe(s);
+        });
+    </script>
+
+</body>
+</html>
